@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b10">
+<title>リア充撲滅委員会 | CENTRAL HEADQUARTERS</title>
+<style>
+:root {
+  --red:#d91f35;
+  --darkred:#650e1d;
+  --black:#100b10;
+  --panel:#191318;
+  --line:#60303a;
+  --gold:#c9a76b;
+  --white:#eee5e6;
+  --gray:#a99da2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 50% 0%,#30131c 0%,transparent 55%),
+    repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#ffffff04 4px),
+    var(--black);
+  font-family:"Yu Gothic","Meiryo",sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#100b10f5;
+  border-bottom:2px solid var(--red);
+  box-shadow:0 5px 20px #000;
+}
+.header{
+  max-width:1500px;margin:auto;
+  min-height:83px;padding:10px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.seal{
+  width:59px;height:59px;border:3px solid var(--red);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--red);font-size:34px;font-weight:900;
+  box-shadow:0 0 15px #d91f3544;
+}
+.brand-title{font-size:clamp(17px,2.5vw,29px);font-weight:1000;letter-spacing:2px}
+.brand-title span{color:var(--red)}
+.brand-sub{font-family:Georgia,serif;font-size:10px;color:var(--gray);letter-spacing:2px}
+nav{display:flex;gap:5px;align-items:center}
+nav a{
+  padding:13px 15px;font-size:12px;font-weight:bold;
+  border-left:1px solid #49323b;
+  transition:.2s;
+}
+nav a:hover{background:var(--red);color:white}
+.mobile-menu{display:none}
+
+.hero{
+  min-height:420px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:4px solid #4a202a;
+  background:
+    linear-gradient(90deg,#100b10 0%,#100b10df 27%,#100b1070 65%,#100b10a0 100%),
+    radial-gradient(ellipse at 75% 30%,#a33148 0%,#3d1928 35%,#151019 75%);
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,transparent 40%,#e9a0aa12 40.2%,transparent 41%),
+    repeating-linear-gradient(120deg,transparent 0 60px,#fff1 61px,transparent 63px);
+  pointer-events:none;
+}
+.hero:after{
+  content:"✦";
+  position:absolute;right:13%;top:25px;
+  font-size:290px;color:#d91f3515;
+  transform:rotate(-15deg);
+}
+.hero-inner{
+  max-width:1450px;margin:auto;padding:65px 35px;
+  position:relative;z-index:1;
+}
+.hero-tag{
+  color:var(--gold);font-size:12px;letter-spacing:5px;
+  border-left:4px solid var(--red);padding-left:12px;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,86px);
+  line-height:1.15;margin:23px 0 10px;
+  font-weight:1000;letter-spacing:3px;
+  text-shadow:4px 4px 0 #390b15;
+}
+.hero h1 span{color:var(--red)}
+.hero-message{
+  font-family:serif;font-size:clamp(15px,2vw,23px);
+  color:#e4d5d7;letter-spacing:2px;
+}
+.hero-en{color:var(--gray);font-size:10px;letter-spacing:4px;margin-top:25px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:12px 25px;
+  background:var(--red);border:1px solid #ff596b;
+  font-size:13px;font-weight:bold;letter-spacing:1px;
+  transition:.2s;
+}
+.btn:hover{background:#a30f27;transform:translateY(-2px)}
+.btn.outline{background:#140d12;border-color:#80616a}
+.hero-stamp{
+  position:absolute;right:9%;bottom:35px;
+  width:130px;height:130px;border:3px double var(--red);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--red);font-size:18px;font-weight:900;
+  transform:rotate(-15deg);text-align:center;
+  background:#100b1099;
+}
+.hero-stamp small{display:block;font-size:9px}
+
+.ticker{
+  background:#781322;border-bottom:1px solid #bd4655;
+  overflow:hidden;white-space:nowrap;padding:9px 0;
+  font-size:12px;letter-spacing:2px;
+}
+.ticker span{color:#ffb5bc;margin-right:30px}
+
+.main{
+  max-width:1450px;margin:0 auto;
+  padding:25px 18px 50px;
+  display:grid;grid-template-columns:230px minmax(0,1fr) 270px;
+  gap:15px;
+}
+.panel{
+  background:linear-gradient(145deg,#21181e,#130f13);
+  border:1px solid var(--line);
+  box-shadow:0 5px 15px #0008;
+  margin-bottom:15px;
+}
+.panel-title{
+  padding:12px 15px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:17px;font-weight:bold;
+  background:linear-gradient(90deg,#35131d,#1a1118);
+}
+.panel-title:before{
+  content:"";width:4px;height:21px;
+  background:var(--red);margin-right:10px;
+}
+.panel-title .en{font-size:10px;color:var(--gray);font-weight:normal}
+.panel-body{padding:16px}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list a{
+  display:block;padding:12px 9px;
+  border-bottom:1px solid #3d2b32;font-size:13px;
+  transition:.2s;
+}
+.menu-list a:before{content:"›";color:var(--red);font-size:20px;margin-right:10px}
+.menu-list a:hover{background:#471321;padding-left:17px}
+
+.recruit{
+  background:linear-gradient(140deg,#6e1020,#210d16);
+  border:1px solid #d34455;padding:18px;text-align:center;
+}
+.recruit h3{font-family:serif;color:#ff6978;font-size:22px;margin:0}
+.recruit p{font-size:12px;color:#e8cbd0}
+.recruit a{display:block;background:var(--red);padding:10px;margin-top:12px;font-size:13px;font-weight:bold}
+
+.main-article{padding:17px}
+.about-content{
+  display:grid;grid-template-columns:42% 1fr;
+  gap:18px;align-items:center;
+}
+.about-art{
+  min-height:165px;display:grid;place-items:center;
+  text-align:center;
+  background:
+    radial-gradient(circle,#752034,#24121b 65%,#100b10);
+  border:1px solid #68303d;
+}
+.about-art .big{font-size:65px;color:var(--red)}
+.about-art small{display:block;color:var(--gold);letter-spacing:3px}
+.about-text{font-family:serif;font-size:14px;line-height:2;color:#d9cbd0}
+.about-text strong{color:#ff7180}
+.more{
+  display:block;text-align:right;color:#ff6476;
+  font-size:12px;margin-top:10px;
+}
+.more:hover{text-decoration:underline}
+
+.news{padding:0 16px}
+.news-item{
+  display:grid;grid-template-columns:90px 65px 1fr 15px;
+  gap:10px;align-items:center;
+  padding:13px 0;border-bottom:1px solid #3a2a30;
+  font-size:13px;
+}
+.news-item:last-child{border:0}
+.date{color:#b9a8ad;font-size:11px}
+.tag{
+  background:#771727;color:#fff;
+  text-align:center;padding:3px;font-size:10px;
+}
+.tag.blue{background:#314e68}
+.tag.gold{background:#75602f}
+
+.status-row{
+  padding:12px 0;border-bottom:1px solid #392a30;
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:12px;
+}
+.status-row strong{color:#ff5369}
+.level{
+  margin-top:15px;padding:12px;text-align:center;
+  background:#320e19;border:1px solid #9b2438;
+}
+.level strong{display:block;color:#ff465e;font-size:23px}
+.level small{color:#c6a4aa}
+.counter{
+  font-size:29px;color:var(--red);font-weight:900;
+  text-align:center;padding:10px;
+}
+.motto{
+  padding:16px;text-align:center;
+  font-family:serif;font-size:20px;
+  color:#ff6677;background:#280e18;
+  border:1px solid #702433;
+}
+.document{
+  padding:12px;background:#171016;
+  border:1px dashed #70424c;
+  font-size:11px;color:#b9a6ad;
+}
+.document strong{color:#ff6578}
+
+.section{
+  max-width:1150px;margin:35px auto;padding:0 20px;
+  scroll-margin-top:100px;
+}
+.section-heading{
+  border-bottom:1px solid var(--line);
+  padding-bottom:13px;margin-bottom:20px;
+}
+.section-heading small{color:var(--red);letter-spacing:4px}
+.section-heading h2{margin:4px 0;font-size:27px}
+.three{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.feature{
+  background:#1a1318;border:1px solid #51313b;padding:23px;
+}
+.feature .icon{font-size:30px;color:var(--red)}
+.feature h3{color:var(--gold);font-size:16px}
+.feature p{font-size:13px;color:var(--gray)}
+.join-area{
+  background:linear-gradient(120deg,#42101e,#180d15);
+  border-top:2px solid var(--red);border-bottom:2px solid var(--red);
+  padding:45px 20px;text-align:center;
+}
+.join-area h2{font-family:serif;font-size:35px;margin:5px}
+.join-area p{font-size:13px;color:#d5bfc5}
+.form{
+  max-width:480px;margin:25px auto 0;text-align:left;
+}
+.form label{display:block;margin:13px 0 6px;font-size:12px}
+.form input,.form select,.form textarea{
+  width:100%;padding:12px;background:#100b10;
+  color:white;border:1px solid #70404b;border-radius:0;
+}
+.form button{
+  width:100%;padding:14px;margin-top:20px;
+  background:var(--red);border:1px solid #ff6475;
+  color:white;font-weight:bold;
+}
+.form button:hover{background:#a40e25}
+#result{color:var(--gold);font-size:13px;text-align:center;margin-top:15px}
+footer{
+  text-align:center;padding:30px 15px;
+  background:#090709;border-top:1px solid #4b2931;
+  color:#887b80;font-size:11px;
+}
+footer strong{color:var(--red);font-size:17px}
+.disclaimer{margin-top:12px;color:#71666a;font-size:10px}
+
+@media(max-width:1050px){
+  .main{grid-template-columns:190px minmax(0,1fr)}
+  .right-column{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  nav a{padding:10px 8px}
+}
+@media(max-width:700px){
+  .header{flex-wrap:wrap;justify-content:center}
+  nav{width:100%;justify-content:center;flex-wrap:wrap}
+  nav a{font-size:11px;padding:8px}
+  .brand{justify-content:center}
+  .hero-inner{padding:55px 22px}
+  .hero-stamp{width:85px;height:85px;font-size:12px;right:5%;bottom:15px}
+  .main{display:block;padding:15px 12px}
+  .left-column{display:none}
+  .right-column{display:block}
+  .about-content{grid-template-columns:1fr}
+  .news-item{grid-template-columns:75px 52px 1fr}
+  .news-item .arrow{display:none}
+  .three{grid-template-columns:1fr}
+  .join-area h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+  <a class="brand" href="#">
+    <div class="seal">非</div>
+    <div>
+      <div class="brand-title"><span>リア充</span>撲滅委員会</div>
+      <div class="brand-sub">ANTI-REAL-LIFE-ENJOYER COMMITTEE</div>
+    </div>
+  </a>
+  <nav>
+    <a href="#">⌂ ホーム</a>
+    <a href="#about">委員会について</a>
+    <a href="#activity">活動内容</a>
+    <a href="#news">最新情報</a>
+    <a href="#join">入会案内</a>
+  </nav>
+</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">CENTRAL HEADQUARTERS / OFFICIAL PORTAL</div>
+    <h1><span>リア充</span>に、<br>平穏な日々を。</h1>
+    <div class="hero-message">
+      ―― 私たちは、すべての非リア充に希望を与える。
+    </div>
+    <div class="hero-en">ESTABLISHED FOR THE EQUALITY OF SINGLE LIFE</div>
+    <div class="hero-buttons">
+      <a class="btn" href="#about">委員会について →</a>
+      <a class="btn outline" href="#join">同志として参加する →</a>
+    </div>
+  </div>
+  <div class="hero-stamp">委員会<br>公認<small>OFFICIAL</small></div>
+</section>
+
+<div class="ticker">
+  <marquee scrollamount="4">
+    ★ 委員会本部より通達 ★ 新規会員募集中 ★ クリスマス平穏維持作戦準備中 ★ すべての人に平等な独身生活を ★
+  </marquee>
+</div>
+
+<div class="main">
+
+<!-- LEFT -->
+<aside class="left-column">
+  <div class="panel">
+    <div class="panel-title">委員会メニュー</div>
+    <div class="panel-body">
+      <ul class="menu-list">
+        <li><a href="#about">委員会について</a></li>
+        <li><a href="#activity">活動内容</a></li>
+        <li><a href="#news">最新情報</a></li>
+        <li><a href="#join">入会案内</a></li>
+        <li><a href="#documents">機密資料室</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="recruit">
+    <h3>新規委員募集中！</h3>
+    <p>あなたの力を、ぜひ我々に！</p>
+    <a href="#join">今すぐ入会する →</a>
+  </div>
+  <div class="panel">
+    <div class="panel-title">委員会理念</div>
+    <div class="panel-body" style="font-family:serif;text-align:center">
+      自由・平等・平穏<br>
+      <strong style="color:#e84a60">独身生活万歳。</strong>
+    </div>
+  </div>
+</aside>
+
+<!-- CENTER -->
+<main class="center-column">
+
+  <section class="panel" id="about">
+    <div class="panel-title">
+      委員会について
+      <span class="en">ABOUT US</span>
+    </div>
+    <div class="main-article">
+      <div class="about-content">
+        <div class="about-art">
+          <div>
+            <div class="big">☯</div>
+            <small>THE HEADQUARTERS</small>
+            <small>EST. 2026</small>
+          </div>
+        </div>
+        <div class="about-text">
+          リア充撲滅委員会は、リア充文化の過熱に疑問を抱く、すべての非リア充による秘密結社です。<br>
+          我々は恋愛や幸福を否定するものではありません。<br>
+          <strong>一人の時間にも、同じだけの価値がある。</strong><br>
+          その理念を世界に広めるため、日々活動しています。
+          <a class="more" href="#activity">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="news">
+    <div class="panel-title">
+      最新情報
+      <span class="en">NEWS & ANNOUNCEMENTS</span>
+    </div>
+    <div class="news">
+      <div class="news-item">
+        <span class="date">2026.12.06</span>
+        <span class="tag">重要</span>
+        <span>公式ホームページを全面リニューアルしました！</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="news-item">
+        <span class="date">2026.12.01</span>
+        <span class="tag blue">活動報告</span>
+        <span>冬季平穏維持作戦の準備を開始。</span>
+        <span class="arrow">›</span>
+      </div>
+      <div class="news-item">
+        <span class="date">2026.11.25</span>
+        <span class="tag gold">募集</span>
+        <span>新規委員会メンバー募集開始。</span>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="documents">
+    <div class="panel-title">
+      機密資料室
+      <span class="en">CLASSIFIED DOCUMENTS</span>
+    </div>
+    <div class="panel-body">
+      <div class="document">
+        <strong>DOCUMENT No.001 / 機密度：低</strong>
+        <p>件名：クリスマスにおける独身者の平穏確保について</p>
+        <p>概要：各自が好きな過ごし方を選択できる環境を推奨する。</p>
+      </div>
+      <br>
+      <div class="document">
+        <strong>DOCUMENT No.002 / 機密度：低</strong>
+        <p>件名：バレンタインデー対策に関する報告書</p>
+        <p>概要：チョコレートの自分用購入を積極的に推奨する。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- RIGHT -->
+<aside class="right-column">
+
+  <div class="panel">
+    <div class="panel-title">委員会ステータス</div>
+    <div class="panel-body">
+      <div class="status-row">
+        <span>組織状態</span><strong>活動中</strong>
+      </div>
+      <div class="status-row">
+        <span>本部所在地</span><strong>非公開</strong>
+      </div>
+      <div class="status-row">
+        <span>活動方針</span><strong>平和的活動</strong>
+      </div>
+      <div class="status-row">
+        <span>会員募集</span><strong>受付中</strong>
+      </div>
+      <div class="level">
+        <small>現在のリア充警戒レベル（架空演出）</small>
+        <strong>LEVEL 03</strong>
+        <small>通常警戒態勢</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">委員会統計</div>
+    <div class="panel-body">
+      <div style="text-align:center;font-size:12px;color:#aaa">
+        名誉会員数（演出用の架空数値）
+      </div>
+      <div class="counter">13,337 <small style="font-size:12px">名</small></div>
+      <div class="status-row">
+        <span>活動開始</span><strong>2026年</strong>
+      </div>
+      <div class="status-row">
+        <span>活動理念</span><strong>自由と平等</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="motto">
+    リア充文化に、<br>
+    平穏なる日々を。
+  </div>
+
+  <div class="recruit">
+    <h3>同志を求む</h3>
+    <p>今こそ、立ち上がれ。<br>あなたの参加を待っている。</p>
+    <a href="#join">入会はこちら →</a>
+  </div>
+
+</aside>
+</div>
+
+<section class="section" id="activity">
+  <div class="section-heading">
+    <small>COMMITTEE OPERATIONS</small>
+    <h2>委員会活動内容</h2>
+  </div>
+  <div class="three">
+    <div class="feature">
+      <div class="icon">✦</div>
+      <h3>第一部門：文化研究局</h3>
+      <p>恋愛イベントや現代のリア充文化について研究し、独自の見解を発表する。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">◆</div>
+      <h3>第二部門：交流推進局</h3>
+      <p>趣味やゲームを通じて、同志同士が交流できる場を企画する。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">★</div>
+      <h3>第三部門：広報宣伝局</h3>
+      <p>委員会の理念を広め、独身生活の魅力を世間に発信する。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-heading">
+    <small>INFORMATION</small>
+    <h2>よくある質問</h2>
+  </div>
+  <div class="panel">
+    <div class="panel-body">
+      <p><strong style="color:#e84a60">Q. 本当にリア充を攻撃する団体ですか？</strong></p>
+      <p style="color:#aaa;font-size:13px">A. いいえ。恋愛や個人への攻撃は行いません。あくまでユーモアを楽しむ架空の団体です。</p>
+      <hr style="border-color:#49313a">
+      <p><strong style="color:#e84a60">Q. 恋人がいても入会できますか？</strong></p>
+      <p style="color:#aaa;font-size:13px">A. もちろんです。委員会は自由を尊重します。</p>
+      <hr style="border-color:#49313a">
+      <p><strong style="color:#e84a60">Q. 入会費は必要ですか？</strong></p>
+      <p style="color:#aaa;font-size:13px">A. 無料です。そもそも架空の組織です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="join-area" id="join">
+  <div style="color:#d9a5ae;letter-spacing:5px;font-size:11px">RECRUITMENT DIVISION</div>
+  <h2>同志よ、集え。</h2>
+  <p>すべての人に、平等な独身生活を。</p>
+  <p>リア充撲滅委員会は、新たな同志を歓迎する。</p>
+
+  <form class="form" id="joinForm">
+    <label for="nickname">委員会での名前</label>
+    <input id="nickname" maxlength="30" required placeholder="例：孤独の観測者">
+
+    <label for="reason">入会理由</label>
+    <select id="reason" required>
+      <option value="">選択してください</option>
+      <option>委員会の理念に共感した</option>
+      <option>ゲームが好き</option>
+      <option>一人の時間が好き</option>
+      <option>面白そうだから</option>
+      <option>広報活動に興味がある</option>
+    </select>
+
+    <label for="message">委員長へのメッセージ</label>
+    <textarea id="message" rows="3" maxlength="200"
+      placeholder="同志としての決意を記入せよ"></textarea>
+
+    <button type="submit">★ 入会申請を提出する ★</button>
+    <div id="result" role="status" aria-live="polite"></div>
+    <p style="font-size:10px;color:#9c858c;text-align:center">
+      ※デモフォームです。情報は送信・保存されません。
+    </p>
+  </form>
+</section>
+
+<footer>
+  <strong>★ リア充撲滅委員会 ★</strong>
+  <p>ANTI-REAL-LIFE-ENJOYER COMMITTEE</p>
+  <p>―― すべての人に、平等な平穏を。――</p>
+  <div class="disclaimer">
+    本サイトは創作・ユーモアを目的とした架空団体の公式風サイトです。<br>
+    特定の個人・団体への攻撃、嫌がらせを目的とするものではありません。
+  </div>
+  <p>© 2026 リア充撲滅委員会</p>
+</footer>
+
+<script>
+document.getElementById("joinForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const name=document.getElementById("nickname").value.trim();
+  const reason=document.getElementById("reason").value;
+  if(!name || !reason)return;
+
+  document.getElementById("result").textContent=
+    "★ "+name+" 殿、入会申請を受理しました！（デモ）";
+  this.reset();
+});
+</script>
+</body>
+</html>
